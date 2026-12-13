@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trains - RailConnect</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7f6;
+            color: #222;
+        }
+
+        .navbar {
+            height: 80px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #075b43;
+        }
+
+        .logo i {
+            margin-right: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #075b43;
+        }
+
+        .login-nav {
+            background: #075b43;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #075b43,
+                #0b7658
+            );
+
+            color: white;
+
+            padding: 70px 8%;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 7px 25px rgba(0,0,0,.08);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #075b43;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #075b43;
+        }
+
+        button,
+        .book-button {
+            border: none;
+            background: #075b43;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover,
+        .book-button:hover {
+            background: #064a37;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #075b43;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        footer {
+            background: #063e2f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        @media(max-width:800px) {
+
+            .navbar {
+                height: auto;
+                padding: 18px 4%;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 12px;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-train"></i>
+
+        RailConnect
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="trains.html" class="active">
+            Trains
+        </a>
+
+        <a href="routes.html">
+            Routes
+        </a>
+
+        <a href="book-ticket.html">
+            Book Ticket
+        </a>
+
+        <a href="my-bookings.html">
+            My Bookings
+        </a>
+
+        <a href="help.html">
+            Help
+        </a>
+
+        <a href="login.html"
+           class="login-nav">
+            Login
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<section class="hero">
+
+    <h1>
+        Find Your Train
+    </h1>
+
+    <p>
+        Search trains, compare timings and
+        find the best journey for your destination.
+    </p>
+
+</section>
+
+
+
+<main class="container">
+
+
+    <div class="card">
+
+        <h2>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search Trains
+        </h2>
+
+
+        <form onsubmit="searchTrains(event)">
+
+            <div class="search-grid">
+
+
+                <div>
+
+                    <label>
+                        From Station
+                    </label>
+
+                    <input
+                        id="from"
+                        type="text"
+                        placeholder="Departure station"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        To Station
+                    </label>
+
+                    <input
+                        id="to"
+                        type="text"
+                        placeholder="Arrival station"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Journey Date
+                    </label>
+
+                    <input
+                        id="journeyDate"
+                        type="date"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <br>
+
+
+            <button type="submit">
+
+                <i class="fa-solid fa-search"></i>
+
+                Search Trains
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h2>
+            Popular Trains
+        </h2>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Train
+                        </th>
+
+                        <th>
+                            Route
+                        </th>
+
+                        <th>
+                            Departure
+                        </th>
+
+                        <th>
+                            Arrival
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            Rajdhani Express
+                        </td>
+
+                        <td>
+                            New Delhi → Mumbai
+                        </td>
+
+                        <td>
+                            16:55
+                        </td>
+
+                        <td>
+                            08:35
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="book-ticket.html"
+                                class="book-button">
+
+                                Book
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            Shatabdi Express
+                        </td>
+
+                        <td>
+                            Bengaluru → Chennai
+                        </td>
+
+                        <td>
+                            06:00
+                        </td>
+
+                        <td>
+                            11:00
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="book-ticket.html"
+                                class="book-button">
+
+                                Book
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            Vande Bharat Express
+                        </td>
+
+                        <td>
+                            Hyderabad → Bengaluru
+                        </td>
+
+                        <td>
+                            05:30
+                        </td>
+
+                        <td>
+                            13:00
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="book-ticket.html"
+                                class="book-button">
+
+                                Book
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+
+<footer>
+
+    <strong>
+        RailConnect
+    </strong>
+
+    <br>
+
+    Intelligent Railway Reservation & Route Management System
+
+    <br><br>
+
+    © 2026 RailConnect
+
+</footer>
+
+
+
+<script>
+
+document.getElementById("journeyDate").min =
+    new Date().toISOString().split("T")[0];
+
+
+function searchTrains(event) {
+
+    event.preventDefault();
+
+
+    const from =
+        document.getElementById("from").value.trim();
+
+    const to =
+        document.getElementById("to").value.trim();
+
+
+    if (
+        from.toLowerCase() ===
+        to.toLowerCase()
+    ) {
+
+        alert(
+            "From and To stations cannot be the same."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Searching trains from " +
+        from +
+        " to " +
+        to +
+        ".\n\n" +
+        "Database-powered train search will be connected next."
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```

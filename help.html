@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Help - RailConnect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7f6;
+    color: #222;
+}
+
+.navbar {
+    height: 80px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo {
+    color: #075b43;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: #222;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    color: #075b43;
+}
+
+.login-nav {
+    background: #075b43;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#075b43,#0b7658);
+    color: white;
+    padding: 65px 8%;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 7px 25px rgba(0,0,0,.08);
+    margin-bottom: 25px;
+}
+
+.help-card {
+    text-align: center;
+}
+
+.help-card i {
+    color: #075b43;
+    font-size: 40px;
+}
+
+h2 {
+    color: #075b43;
+}
+
+details {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #333;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background: #075b43;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #064a37;
+}
+
+footer {
+    background: #063e2f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+@media(max-width:800px) {
+
+    .navbar {
+        height: auto;
+        padding: 18px 4%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .help-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-train"></i>
+
+RailConnect
+
+</div>
+
+
+<nav>
+
+<a href="index.html">
+Home
+</a>
+
+<a href="trains.html">
+Trains
+</a>
+
+<a href="routes.html">
+Routes
+</a>
+
+<a href="book-ticket.html">
+Book Ticket
+</a>
+
+<a href="my-bookings.html">
+My Bookings
+</a>
+
+<a href="help.html" class="active">
+Help
+</a>
+
+<a href="login.html" class="login-nav">
+Login
+</a>
+
+</nav>
+
+</header>
+
+
+
+<section class="hero">
+
+<h1>
+How Can We Help?
+</h1>
+
+<p>
+Find answers to common railway reservation,
+booking and route-management questions.
+</p>
+
+</section>
+
+
+
+<main class="container">
+
+
+<div class="help-grid">
+
+
+<div class="card help-card">
+
+<i class="fa-solid fa-ticket"></i>
+
+<h2>
+Booking Help
+</h2>
+
+<p>
+Learn how to search trains,
+select routes and book tickets.
+</p>
+
+</div>
+
+
+<div class="card help-card">
+
+<i class="fa-solid fa-route"></i>
+
+<h2>
+Route Help
+</h2>
+
+<p>
+Use intelligent route comparison
+to find suitable travel options.
+</p>
+
+</div>
+
+
+<div class="card help-card">
+
+<i class="fa-solid fa-user"></i>
+
+<h2>
+Account Help
+</h2>
+
+<p>
+Get help with login and
+account-related services.
+</p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+Frequently Asked Questions
+</h2>
+
+
+<details>
+
+<summary>
+How do I book a ticket?
+</summary>
+
+<p>
+Open Book Ticket from the navigation bar,
+enter the journey and passenger details,
+and confirm your booking.
+</p>
+
+</details>
+
+
+<details>
+
+<summary>
+Where can I see my bookings?
+</summary>
+
+<p>
+Open My Bookings from the navigation bar
+to view your reservation details.
+</p>
+
+</details>
+
+
+<details>
+
+<summary>
+How does intelligent route management work?
+</summary>
+
+<p>
+The final system will compare railway routes
+using information such as travel time,
+stops, fare and availability from the database.
+</p>
+
+</details>
+
+
+<details>
+
+<summary>
+How will login work?
+</summary>
+
+<p>
+Users will create an account and securely
+login. The final authentication system
+will be connected to the project database.
+</p>
+
+</details>
+
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-headset"></i>
+Contact Support
+</h2>
+
+
+<form onsubmit="sendMessage(event)">
+
+
+<label>
+Name
+</label>
+
+<input
+id="supportName"
+type="text"
+placeholder="Your name"
+required
+>
+
+
+<label>
+Email
+</label>
+
+<input
+id="supportEmail"
+type="email"
+placeholder="Your email"
+required
+>
+
+
+<label>
+Message
+</label>
+
+<textarea
+id="supportMessage"
+rows="6"
+placeholder="Describe your question or problem"
+required
+></textarea>
+
+
+<button type="submit">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Send Message
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+</main>
+
+
+
+<footer>
+
+<strong>
+RailConnect
+</strong>
+
+<br>
+
+Intelligent Railway Reservation & Route Management System
+
+<br><br>
+
+© 2026 RailConnect
+
+</footer>
+
+
+
+<script>
+
+function sendMessage(event) {
+
+event.preventDefault();
+
+
+const name =
+document.getElementById("supportName").value;
+
+alert(
+"Thank you, " +
+name +
+"!\n\n" +
+"Your support request has been received.\n" +
+"Database-based support tickets will be added later."
+);
+
+
+document.getElementById("supportName").value = "";
+
+document.getElementById("supportEmail").value = "";
+
+document.getElementById("supportMessage").value = "";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```

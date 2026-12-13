@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Routes - RailConnect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7f6;
+    color: #222;
+}
+
+.navbar {
+    height: 80px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo {
+    color: #075b43;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: #222;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    color: #075b43;
+}
+
+.login-nav {
+    background: #075b43;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+.hero {
+    padding: 70px 8%;
+    background: linear-gradient(120deg,#075b43,#0b7658);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 750px;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 45px auto;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 7px 25px rgba(0,0,0,.08);
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #075b43;
+}
+
+.route-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    background: #075b43;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #064a37;
+}
+
+.route-card {
+    text-align: center;
+}
+
+.route-card i {
+    font-size: 35px;
+    color: #075b43;
+}
+
+footer {
+    background: #063e2f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+@media(max-width:800px) {
+
+    .navbar {
+        height: auto;
+        padding: 18px 4%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .search-grid,
+    .route-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-train"></i>
+
+RailConnect
+
+</div>
+
+
+<nav>
+
+<a href="index.html">
+Home
+</a>
+
+<a href="trains.html">
+Trains
+</a>
+
+<a href="routes.html" class="active">
+Routes
+</a>
+
+<a href="book-ticket.html">
+Book Ticket
+</a>
+
+<a href="my-bookings.html">
+My Bookings
+</a>
+
+<a href="help.html">
+Help
+</a>
+
+<a href="login.html" class="login-nav">
+Login
+</a>
+
+</nav>
+
+</header>
+
+
+
+<section class="hero">
+
+<h1>
+Smart Route Management
+</h1>
+
+<p>
+Compare railway routes and choose an efficient
+journey using intelligent route recommendations.
+</p>
+
+</section>
+
+
+
+<main class="container">
+
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-route"></i>
+Find Best Route
+</h2>
+
+
+<form onsubmit="findRoute(event)">
+
+
+<div class="search-grid">
+
+
+<div>
+
+<label>
+From Station
+</label>
+
+<input
+id="from"
+placeholder="Starting station"
+required
+>
+
+</div>
+
+
+<div>
+
+<label>
+To Station
+</label>
+
+<input
+id="to"
+placeholder="Destination station"
+required
+>
+
+</div>
+
+
+<div>
+
+<label>
+Preference
+</label>
+
+<select id="preference">
+
+<option>
+Fastest Route
+</option>
+
+<option>
+Lowest Fare
+</option>
+
+<option>
+Fewer Stops
+</option>
+
+<option>
+Balanced Route
+</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<button type="submit">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Find Best Route
+
+</button>
+
+
+</form>
+
+</div>
+
+
+
+<div id="routeResult" class="route-grid">
+
+
+<div class="card route-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h2>
+Fastest Route
+</h2>
+
+<p>
+Find the route with the shortest
+estimated travel time.
+</p>
+
+</div>
+
+
+<div class="card route-card">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+<h2>
+Economical Route
+</h2>
+
+<p>
+Compare routes according to
+expected travel fare.
+</p>
+
+</div>
+
+
+<div class="card route-card">
+
+<i class="fa-solid fa-shuffle"></i>
+
+<h2>
+Alternative Route
+</h2>
+
+<p>
+Find alternative routes when
+the preferred route is unavailable.
+</p>
+
+</div>
+
+
+</div>
+
+
+</main>
+
+
+
+<footer>
+
+<strong>
+RailConnect
+</strong>
+
+<br>
+
+Intelligent Railway Reservation & Route Management System
+
+<br><br>
+
+© 2026 RailConnect
+
+</footer>
+
+
+
+<script>
+
+function findRoute(event) {
+
+event.preventDefault();
+
+
+const from =
+document.getElementById("from").value.trim();
+
+const to =
+document.getElementById("to").value.trim();
+
+const preference =
+document.getElementById("preference").value;
+
+
+if (
+from.toLowerCase() ===
+to.toLowerCase()
+) {
+
+alert(
+"From and To stations cannot be the same."
+);
+
+return;
+
+}
+
+
+document.getElementById("routeResult").innerHTML = `
+
+<div class="card route-card"
+     style="grid-column:1/-1">
+
+<i class="fa-solid fa-route"></i>
+
+<h2>
+Smart Route Recommendation
+</h2>
+
+<p>
+
+Recommended route from
+<strong>${from}</strong>
+to
+<strong>${to}</strong>.
+
+</p>
+
+<p>
+
+Preference:
+<strong>${preference}</strong>
+
+</p>
+
+<p>
+
+Detailed route comparison,
+travel time, fare and availability
+will be retrieved from the database
+after backend integration.
+
+</p>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```

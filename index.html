@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RailConnect | Intelligent Railway Management</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <div class="logo">
+            <i class="fa-solid fa-train"></i>
+            <span>RailConnect</span>
+        </div>
+
+        <nav>
+
+            <a href="index.html" class="active">Home</a>
+
+            <a href="trains.html">Trains</a>
+
+            <a href="routes.html">Routes</a>
+
+            <a href="book-ticket.html">Book Ticket</a>
+
+            <a href="my-bookings.html">My Bookings</a>
+
+            <a href="help.html">Help</a>
+
+            <a href="login.html" class="login-link">
+                <i class="fa-solid fa-user"></i>
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="welcome">
+                WELCOME TO RAILCONNECT
+            </p>
+
+            <h1>
+                Travel Smarter.<br>
+                Travel Better.
+            </h1>
+
+            <p class="hero-text">
+                Your intelligent railway reservation and
+                route management system for a faster,
+                safer and smarter journey.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#search" class="primary-btn">
+                    Search Trains
+                </a>
+
+                <a href="routes.html" class="secondary-btn">
+                    Explore Routes
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section" id="search">
+
+        <div class="search-box">
+
+            <h2>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search Your Journey
+            </h2>
+
+            <p class="search-subtitle">
+                Find the best train for your journey
+            </p>
+
+            <form onsubmit="searchTrain(event)">
+
+                <div class="search-grid">
+
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-location-dot"></i>
+                            From
+                        </label>
+
+                        <input
+                            type="text"
+                            id="from"
+                            placeholder="Departure station"
+                            required>
+
+                    </div>
+
+
+                    <div class="swap">
+                        <button type="button" onclick="swapStations()">
+                            <i class="fa-solid fa-right-left"></i>
+                        </button>
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-location-dot"></i>
+                            To
+                        </label>
+
+                        <input
+                            type="text"
+                            id="to"
+                            placeholder="Arrival station"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-calendar"></i>
+                            Journey Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="journeyDate"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-chair"></i>
+                            Class
+                        </label>
+
+                        <select id="travelClass">
+
+                            <option value="">
+                                Select Class
+                            </option>
+
+                            <option>
+                                First AC
+                            </option>
+
+                            <option>
+                                Second AC
+                            </option>
+
+                            <option>
+                                Third AC
+                            </option>
+
+                            <option>
+                                Sleeper
+                            </option>
+
+                            <option>
+                                Chair Car
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-users"></i>
+                            Passengers
+                        </label>
+
+                        <select id="passengers">
+
+                            <option>1 Passenger</option>
+                            <option>2 Passengers</option>
+                            <option>3 Passengers</option>
+                            <option>4 Passengers</option>
+                            <option>5 Passengers</option>
+                            <option>6 Passengers</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="search-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search Trains
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= QUICK SERVICES ================= -->
+
+    <section class="services">
+
+        <div class="section-heading">
+
+            <p>EXPLORE RAILCONNECT</p>
+
+            <h2>
+                Everything You Need For Your Journey
+            </h2>
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-train"></i>
+                </div>
+
+                <h3>Find Trains</h3>
+
+                <p>
+                    Search trains, timings, classes,
+                    fares and seat availability.
+                </p>
+
+                <a href="trains.html">
+                    Explore Trains →
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+
+                <h3>Explore Routes</h3>
+
+                <p>
+                    Discover railway routes and
+                    stations for your journey.
+                </p>
+
+                <a href="routes.html">
+                    View Routes →
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <h3>Book Tickets</h3>
+
+                <p>
+                    Book your railway ticket quickly
+                    and conveniently.
+                </p>
+
+                <a href="book-ticket.html">
+
