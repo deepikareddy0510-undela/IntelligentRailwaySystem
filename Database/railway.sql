@@ -1,4 +1,4 @@
-```sql
+sql
 -- ============================================================
 -- INTELLIGENT RAILWAY RESERVATION & ROUTE MANAGEMENT SYSTEM
 -- MySQL Database
